@@ -1,7 +1,7 @@
 # (Elements of) Programming and Algorithms for Data Science
 
 [![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Exercises](https://img.shields.io/badge/Exercises-101%20Total-f39c12?logo=codeforces&logoColor=white)](https://github.com/aldojacopovirno/pa4ds)
+[![Exercises](https://img.shields.io/badge/Exercises-105%20Total-f39c12?logo=codeforces&logoColor=white)](https://github.com/aldojacopovirno/pa4ds)
 [![Focus: Algorithms](https://img.shields.io/badge/Focus-Algorithms-6f42c1)](https://github.com/topics/algorithms)
 [![Focus: Data Science](https://img.shields.io/badge/Focus-Data%20Science-4c8c4a)](https://github.com/topics/data-science)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg)](https://github.com/aldojacopovirno/pa4ds/pulls)
@@ -14,6 +14,7 @@ This repository is designed as an approachable, hands-on practice space for the 
 ```text
 pa4ds/
 ├── arithmetic/       
+├── binary_files/
 ├── conditionals/     
 ├── dictionaries/     
 ├── exceptions/
@@ -38,11 +39,12 @@ pa4ds/
 
 These exercises are strictly for educational purposes and are not intended for production environments. Solutions prioritize clarity, readability, and step-by-step logic over premature optimization (which is outside the scope of this repository).
 
-Exercises within each topic folder progress from trivial one-liners to "more complex" problems that require multiple steps and (deeper) reasoning. Each exercise is self-contained in a single `.py` file, with the assignment described in comments at the top. The `text_files/` exercises also use small auxiliary `.txt` files stored beside them; files they generate (`*.tmp`, `letter_fractions.csv`) are git-ignored.
+Exercises within each topic folder progress from trivial one-liners to "more complex" problems that require multiple steps and (deeper) reasoning. Each exercise is self-contained in a single `.py` file, with the assignment described in comments at the top. The `text_files/` and `binary_files/` exercises also use small auxiliary `.txt` files stored beside them; files they generate (`*.tmp`, `letter_fractions.csv`) are git-ignored.
 
 | Topic | Exercises | Core Concepts & Highlights |
 | :--- | :---: | :--- |
 | [`arithmetic/`](arithmetic/) | **9** | Calculations, numeric representations, and units |
+| [`binary_files/`](binary_files/) | **4** | Byte-level reading and writing, simple encryption, half-byte compression |
 | [`conditionals/`](conditionals/) | **3** | Branching logic, decisions, and boundary cases |
 | [`dictionaries/`](dictionaries/) | **5** | Key-value mappings, frequency counts, lookups, and aggregations |
 | [`exceptions/`](exceptions/) | **1** | Handling errors with `try` and `except`, one message per error type |
