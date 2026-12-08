@@ -1,7 +1,7 @@
 # (Elements of) Programming and Algorithms for Data Science
 
 [![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Exercises](https://img.shields.io/badge/Exercises-121%20Total-f39c12?logo=codeforces&logoColor=white)](https://github.com/aldojacopovirno/pa4ds)
+[![Exercises](https://img.shields.io/badge/Exercises-131%20Total-f39c12?logo=codeforces&logoColor=white)](https://github.com/aldojacopovirno/pa4ds)
 [![Focus: Algorithms](https://img.shields.io/badge/Focus-Algorithms-6f42c1)](https://github.com/topics/algorithms)
 [![Focus: Data Science](https://img.shields.io/badge/Focus-Data%20Science-4c8c4a)](https://github.com/topics/data-science)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg)](https://github.com/aldojacopovirno/pa4ds/pulls)
@@ -23,6 +23,7 @@ pa4ds/
 ├── games/            
 ├── lists/            
 ├── loops/
+├── object_orientation/
 ├── operator_overloading/
 ├── randomness/
 ├── recursion/
@@ -55,6 +56,7 @@ Exercises within each topic folder progress from trivial one-liners to "more com
 | [`games/`](games/) | **2** | Interactive mini-games built with simple data structures |
 | [`lists/`](lists/) | **10** | Sequence operations, slicing, and search algorithms |
 | [`loops/`](loops/) | **11** | Iterative algorithms, accumulators, and repetition patterns |
+| [`object_orientation/`](object_orientation/) | **10** | Classes, attributes, methods, composition, validated properties, and rectangle overlap |
 | [`operator_overloading/`](operator_overloading/) | **9** | Special methods for comparisons, arithmetic, and container behavior in custom classes |
 | [`randomness/`](randomness/) | **3** | Pseudo-random values, dice simulations, and shuffling |
 | [`recursion/`](recursion/) | **11** | Numeric and list base cases, Fibonacci, palindromes, call tracing, trees, subset search |
