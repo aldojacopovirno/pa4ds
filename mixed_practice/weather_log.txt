@@ -1,0 +1,12 @@
+Harbor 14.2
+Summit -3.5
+Valley 11.8
+Harbor 15.0
+Summit 2.1
+Valley eleven
+Harbor 13.6
+Summit -7.4
+Valley 9.3
+Old Mill 10.5
+Valley 16.7
+Harbor 16.1
