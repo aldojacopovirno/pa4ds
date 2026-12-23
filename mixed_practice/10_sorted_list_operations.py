@@ -82,24 +82,30 @@ def read_integer(prompt: str) -> int:
             print("That is not an integer.")
 
 
-n = read_integer("How many integers? ")
-while n < 0:
-    print("The count must be non-negative.")
+def main() -> None:
+    """Read the list and x, then display the result of each function."""
     n = read_integer("How many integers? ")
+    while n < 0:
+        print("The count must be non-negative.")
+        n = read_integer("How many integers? ")
 
-numbers = []
-for position in range(1, n + 1):
-    numbers.append(read_integer(f"Integer {position}: "))
+    numbers = []
+    for position in range(1, n + 1):
+        numbers.append(read_integer(f"Integer {position}: "))
 
-print(f"Sorted list: {insertion_sort(numbers)}")
+    print(f"Sorted list: {insertion_sort(numbers)}")
 
-x = read_integer("Integer x to search, insert, and delete: ")
-index = binary_search(numbers, x)
+    x = read_integer("Integer x to search, insert, and delete: ")
+    index = binary_search(numbers, x)
 
-if index is False:
-    print(f"{x} is not in the list.")
-else:
-    print(f"{x} is at index {index}.")
+    if index is False:
+        print(f"{x} is not in the list.")
+    else:
+        print(f"{x} is at index {index}.")
 
-print(f"After inserting {x}: {sorted_insert(numbers, x)}")
-print(f"After deleting {x}: {sorted_delete(numbers, x)}")
+    print(f"After inserting {x}: {sorted_insert(numbers, x)}")
+    print(f"After deleting {x}: {sorted_delete(numbers, x)}")
+
+
+if __name__ == "__main__":
+    main()

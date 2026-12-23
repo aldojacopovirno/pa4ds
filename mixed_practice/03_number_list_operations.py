@@ -74,29 +74,35 @@ def find_maximum(numbers: list[int]) -> int:
     return maximum
 
 
-# The list is created before the loop, so that it keeps all the numbers.
-numbers: list[int] = []
+def main() -> None:
+    """Read the numbers and display the result of each function."""
+    # The list is created before the loop, so that it keeps all the numbers.
+    numbers: list[int] = []
 
-while True:
-    try:
-        number = int(input("Enter a positive integer (-1 to stop): "))
-    except ValueError:
-        print("That is not an integer.")
-        continue
+    while True:
+        try:
+            number = int(input("Enter a positive integer (-1 to stop): "))
+        except ValueError:
+            print("That is not an integer.")
+            continue
 
-    if number == SENTINEL:
-        break
+        if number == SENTINEL:
+            break
 
-    if number <= 0:
-        print("The integer must be positive.")
+        if number <= 0:
+            print("The integer must be positive.")
+        else:
+            numbers.append(number)
+
+    if len(numbers) == 0:
+        print("The list is empty.")
     else:
-        numbers.append(number)
+        print(f"Numbers: {numbers}")
+        print(f"Sum of even numbers: {sum_even(numbers)}")
+        print(f"Count of prime numbers: {count_primes(numbers)}")
+        print(f"Without duplicates: {remove_duplicates(numbers)}")
+        print(f"Maximum: {find_maximum(numbers)}")
 
-if len(numbers) == 0:
-    print("The list is empty.")
-else:
-    print(f"Numbers: {numbers}")
-    print(f"Sum of even numbers: {sum_even(numbers)}")
-    print(f"Count of prime numbers: {count_primes(numbers)}")
-    print(f"Without duplicates: {remove_duplicates(numbers)}")
-    print(f"Maximum: {find_maximum(numbers)}")
+
+if __name__ == "__main__":
+    main()

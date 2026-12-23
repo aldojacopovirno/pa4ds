@@ -52,20 +52,26 @@ class Caesar:
             output_file.write(self.shift_text(text))
 
 
-cipher = Caesar('right', 3)
-cipher.encrypt(SOURCE_FILENAME)
+def main() -> None:
+    """Encrypt the secret message and check that it can be restored."""
+    cipher = Caesar('right', 3)
+    cipher.encrypt(SOURCE_FILENAME)
 
-with open(SOURCE_FILENAME, encoding='ascii', newline='') as file:
-    original = file.read()
+    with open(SOURCE_FILENAME, encoding='ascii', newline='') as file:
+        original = file.read()
 
-with open(OUTPUT_FILENAME, encoding='ascii', newline='') as file:
-    encrypted = file.read()
+    with open(OUTPUT_FILENAME, encoding='ascii', newline='') as file:
+        encrypted = file.read()
 
-# The same amount in the opposite direction undoes the encryption.
-decrypted = Caesar('left', 3).shift_text(encrypted)
+    # The same amount in the opposite direction undoes the encryption.
+    decrypted = Caesar('left', 3).shift_text(encrypted)
 
-# !r shows control characters as visible escape sequences.
-print(f"Cipher: {cipher}")
-print(f"Encrypted text: {encrypted!r}")
-print(f"Decrypted text:\n{decrypted}")
-print(f"Same as the original: {decrypted == original}")
+    # !r shows control characters as visible escape sequences.
+    print(f"Cipher: {cipher}")
+    print(f"Encrypted text: {encrypted!r}")
+    print(f"Decrypted text:\n{decrypted}")
+    print(f"Same as the original: {decrypted == original}")
+
+
+if __name__ == "__main__":
+    main()

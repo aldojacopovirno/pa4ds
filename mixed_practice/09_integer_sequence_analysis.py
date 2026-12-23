@@ -65,24 +65,30 @@ def median(sequence: list[int]) -> float:
     return (ordered[middle - 1] + ordered[middle]) / 2
 
 
-sequence: list[int] = []
+def main() -> None:
+    """Read the sequence and display the result of each function."""
+    sequence: list[int] = []
 
-while True:
-    try:
-        number = int(input("Enter an integer (-1 to stop): "))
-    except ValueError:
-        print("That is not an integer.")
-        continue
+    while True:
+        try:
+            number = int(input("Enter an integer (-1 to stop): "))
+        except ValueError:
+            print("That is not an integer.")
+            continue
 
-    if number == SENTINEL:
-        break
+        if number == SENTINEL:
+            break
 
-    sequence.append(number)
+        sequence.append(number)
 
-if len(sequence) == 0:
-    print("The sequence is empty.")
-else:
-    print(f"Sequence: {sequence}")
-    print(f"Longest increasing or decreasing run: {longest_monotonic_run(sequence)}")
-    print(f"Maximum sum of consecutive items: {maximum_run_sum(sequence)}")
-    print(f"Median: {median(sequence)}")
+    if len(sequence) == 0:
+        print("The sequence is empty.")
+    else:
+        print(f"Sequence: {sequence}")
+        print(f"Longest increasing or decreasing run: {longest_monotonic_run(sequence)}")
+        print(f"Maximum sum of consecutive items: {maximum_run_sum(sequence)}")
+        print(f"Median: {median(sequence)}")
+
+
+if __name__ == "__main__":
+    main()

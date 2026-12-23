@@ -51,24 +51,30 @@ def three_largest_distinct(numbers: list[float]) -> list[float]:
     return largest
 
 
-numbers: list[float] = []
+def main() -> None:
+    """Read the numbers and display the result of each function."""
+    numbers: list[float] = []
 
-while True:
-    try:
-        number = float(input("Enter a number (0 to stop): "))
-    except ValueError:
-        print("That is not a number.")
-        continue
+    while True:
+        try:
+            number = float(input("Enter a number (0 to stop): "))
+        except ValueError:
+            print("That is not a number.")
+            continue
 
-    if number == SENTINEL:
-        break
+        if number == SENTINEL:
+            break
 
-    numbers.append(number)
+        numbers.append(number)
 
-if len(numbers) == 0:
-    print("No numbers entered.")
-else:
-    print(f"Numbers: {numbers}")
-    print(f"Average: {average(numbers):.2f}")
-    print(f"Product: {recursive_product(numbers):.2f}")
-    print(f"Three largest distinct numbers: {three_largest_distinct(numbers)}")
+    if len(numbers) == 0:
+        print("No numbers entered.")
+    else:
+        print(f"Numbers: {numbers}")
+        print(f"Average: {average(numbers):.2f}")
+        print(f"Product: {recursive_product(numbers):.2f}")
+        print(f"Three largest distinct numbers: {three_largest_distinct(numbers)}")
+
+
+if __name__ == "__main__":
+    main()

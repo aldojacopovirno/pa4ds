@@ -26,15 +26,21 @@ def multiply_pairs(pairs: set[tuple[int, int]], n: int) -> set[int]:
     return {x * y * n for x, y in pairs}
 
 
-# Sets have no order: sorted returns a list that is easier to read.
-print(f"A & B = {sorted(A & B)}")
-print(f"B & C = {sorted(B & C)}")
-print(f"D = {sorted(D)}")
+def main() -> None:
+    """Display the sets, then the products for the chosen n."""
+    # Sets have no order: sorted returns a list that is easier to read.
+    print(f"A & B = {sorted(A & B)}")
+    print(f"B & C = {sorted(B & C)}")
+    print(f"D = {sorted(D)}")
 
-try:
-    n = int(input("Enter an integer n: "))
-except ValueError:
-    print("That is not an integer.")
-else:
-    # The else block runs only if no error occurred, so n surely has a value.
-    print(f"Products x * y * {n}: {sorted(multiply_pairs(D, n))}")
+    try:
+        n = int(input("Enter an integer n: "))
+    except ValueError:
+        print("That is not an integer.")
+    else:
+        # The else block runs only if no error occurred, so n surely has a value.
+        print(f"Products x * y * {n}: {sorted(multiply_pairs(D, n))}")
+
+
+if __name__ == "__main__":
+    main()

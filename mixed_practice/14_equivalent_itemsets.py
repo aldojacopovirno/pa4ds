@@ -48,16 +48,22 @@ def format_itemset(itemset: set[str]) -> str:
     return "{" + ", ".join(sorted(itemset)) + "}"
 
 
-print("Transactions:")
-for transaction in TRANSACTIONS:
-    print(f"  {format_itemset(transaction)}")
+def main() -> None:
+    """Display the results for some sample itemsets."""
+    print("Transactions:")
+    for transaction in TRANSACTIONS:
+        print(f"  {format_itemset(transaction)}")
 
-for itemset in [{'A'}, {'C'}, {'C', 'D'}, {'C', 'E'}]:
-    longest = longest_equivalent(itemset, TRANSACTIONS)
+    for itemset in [{'A'}, {'C'}, {'C', 'D'}, {'C', 'E'}]:
+        longest = longest_equivalent(itemset, TRANSACTIONS)
 
-    print(f"Itemset {format_itemset(itemset)}:")
-    print(f"  Cover: {[format_itemset(item) for item in cover(itemset, TRANSACTIONS)]}")
-    print(f"  Longest equivalent itemset: {format_itemset(longest)}")
-    print(f"  Same cover: {are_equivalent(itemset, longest, TRANSACTIONS)}")
+        print(f"Itemset {format_itemset(itemset)}:")
+        print(f"  Cover: {[format_itemset(item) for item in cover(itemset, TRANSACTIONS)]}")
+        print(f"  Longest equivalent itemset: {format_itemset(longest)}")
+        print(f"  Same cover: {are_equivalent(itemset, longest, TRANSACTIONS)}")
 
-print(f"Are {{A}} and {{B}} equivalent? {are_equivalent({'A'}, {'B'}, TRANSACTIONS)}")
+    print(f"Are {{A}} and {{B}} equivalent? {are_equivalent({'A'}, {'B'}, TRANSACTIONS)}")
+
+
+if __name__ == "__main__":
+    main()

@@ -50,21 +50,27 @@ def count_words(words: list[str]) -> dict[str, int]:
     return word_counts
 
 
-text = read_text()
-words = extract_words(text)
-word_counts = count_words(words)
+def main() -> None:
+    """Read a text file and display its statistics."""
+    text = read_text()
+    words = extract_words(text)
+    word_counts = count_words(words)
 
-print(f"Lines: {len(text.splitlines())}")
-print(f"Words: {len(words)}")
-print(f"Characters: {len(text)}")
+    print(f"Lines: {len(text.splitlines())}")
+    print(f"Words: {len(words)}")
+    print(f"Characters: {len(text)}")
 
-if len(words) == 0:
-    print("The file contains no words.")
-else:
-    # sorted returns a new list; the sort method would return None instead.
-    print(f"Distinct words: {', '.join(sorted(word_counts))}")
+    if len(words) == 0:
+        print("The file contains no words.")
+    else:
+        # sorted returns a new list; the sort method would return None instead.
+        print(f"Distinct words: {', '.join(sorted(word_counts))}")
 
-    # key=word_counts.get compares the words by their count. If several words
-    # have the same count, max returns the first one found in the file.
-    most_frequent = max(word_counts, key=word_counts.get)
-    print(f"Most frequent word: '{most_frequent}' ({word_counts[most_frequent]} times)")
+        # key=word_counts.get compares the words by their count. If several words
+        # have the same count, max returns the first one found in the file.
+        most_frequent = max(word_counts, key=word_counts.get)
+        print(f"Most frequent word: '{most_frequent}' ({word_counts[most_frequent]} times)")
+
+
+if __name__ == "__main__":
+    main()

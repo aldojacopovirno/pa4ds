@@ -33,12 +33,18 @@ def display_triangle(rows: list[list[int]]) -> None:
         print(line.center(width))
 
 
-try:
-    row_count = int(input("Number of rows: "))
-except ValueError:
-    print("That is not an integer.")
-else:
-    if row_count < 1:
-        print("The number of rows must be positive.")
+def main() -> None:
+    """Ask for the number of rows and display the triangle."""
+    try:
+        row_count = int(input("Number of rows: "))
+    except ValueError:
+        print("That is not an integer.")
     else:
-        display_triangle(build_triangle(row_count))
+        if row_count < 1:
+            print("The number of rows must be positive.")
+        else:
+            display_triangle(build_triangle(row_count))
+
+
+if __name__ == "__main__":
+    main()

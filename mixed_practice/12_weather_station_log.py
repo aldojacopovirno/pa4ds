@@ -61,35 +61,42 @@ def read_threshold() -> float:
             print("That is not a number.")
 
 
-filename = input("File name: ")
+def main() -> None:
+    """Read a weather log and display the statistics of each station."""
+    filename = input("File name: ")
 
-try:
-    records = read_records(filename)
-except FileNotFoundError:
-    print("Error: the file does not exist.")
-    records = []
+    try:
+        records = read_records(filename)
+    except FileNotFoundError:
+        print("Error: the file does not exist.")
+        records = []
 
-stations = group_by_station(records)
+    stations = group_by_station(records)
 
-if len(stations) == 0:
-    print("There are no valid records to analyze.")
-else:
-    # Every station has at least one reading, so min, max, and the average are
-    # always defined.
-    for station, temperatures in stations.items():
-        mean = sum(temperatures) / len(temperatures)
-        print(f"{station}: {len(temperatures)} readings, min {min(temperatures):.1f} °C, "
-              f"max {max(temperatures):.1f} °C, average {mean:.1f} °C")
+    if len(stations) == 0:
+        print("There are no valid records to analyze.")
+    else:
+        # Every station has at least one reading, so min, max, and the average
+        # are always defined.
+        for station, temperatures in stations.items():
+            mean = sum(temperatures) / len(temperatures)
+            print(f"{station}: {len(temperatures)} readings, "
+                  f"min {min(temperatures):.1f} °C, max {max(temperatures):.1f} °C, "
+                  f"average {mean:.1f} °C")
 
-    # The key function makes max compare the ranges instead of the names.
-    widest = max(stations, key=lambda station: temperature_range(stations[station]))
-    print(f"Largest range: {widest} ({temperature_range(stations[widest]):.1f} °C)")
+        # The key function makes max compare the ranges instead of the names.
+        widest = max(stations, key=lambda station: temperature_range(stations[station]))
+        print(f"Largest range: {widest} ({temperature_range(stations[widest]):.1f} °C)")
 
-    threshold = read_threshold()
-    print(f"Readings above {threshold:.1f} °C:")
-    for station, temperatures in stations.items():
-        count = 0
-        for temperature in temperatures:
-            if temperature > threshold:
-                count += 1
-        print(f"{station}: {count}")
+        threshold = read_threshold()
+        print(f"Readings above {threshold:.1f} °C:")
+        for station, temperatures in stations.items():
+            count = 0
+            for temperature in temperatures:
+                if temperature > threshold:
+                    count += 1
+            print(f"{station}: {count}")
+
+
+if __name__ == "__main__":
+    main()

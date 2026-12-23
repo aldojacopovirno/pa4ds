@@ -30,8 +30,14 @@ def find_kmers(dna: str, k: int) -> tuple[dict[str, int], dict[str, list[int]]]:
     return counts, positions
 
 
-counts, positions = find_kmers(DNA, K)
+def main() -> None:
+    """Display the k-mers of the sample sequence."""
+    counts, positions = find_kmers(DNA, K)
 
-print(f"{K}-mers of {DNA}:")
-for kmer in counts:
-    print(f"{kmer}: count {counts[kmer]}, positions {positions[kmer]}")
+    print(f"{K}-mers of {DNA}:")
+    for kmer in counts:
+        print(f"{kmer}: count {counts[kmer]}, positions {positions[kmer]}")
+
+
+if __name__ == "__main__":
+    main()

@@ -52,18 +52,24 @@ class CustomSet:
         return CustomSet(self.elements + other.elements)
 
 
-a = CustomSet([1, 2, 3, 4, 5, 5])
-b = CustomSet([4, 5, 6, 7, 8])
-print(f"a = {a}")
-print(f"b = {b}")
+def main() -> None:
+    """Show the methods of CustomSet on two sample sets."""
+    a = CustomSet([1, 2, 3, 4, 5, 5])
+    b = CustomSet([4, 5, 6, 7, 8])
+    print(f"a = {a}")
+    print(f"b = {b}")
 
-a.add_element(10)
-print(f"After adding 10: {a}, contains 10: {a.contains(10)}")
-a.add_element(10)
+    a.add_element(10)
+    print(f"After adding 10: {a}, contains 10: {a.contains(10)}")
+    a.add_element(10)
 
-a.remove_element(10)
-print(f"After removing 10: {a}, contains 10: {a.contains(10)}")
-a.remove_element(10)
+    a.remove_element(10)
+    print(f"After removing 10: {a}, contains 10: {a.contains(10)}")
+    a.remove_element(10)
 
-print(f"Union: {a.union(b)}")
-print(f"Intersection: {a.intersect(b)}")
+    print(f"Union: {a.union(b)}")
+    print(f"Intersection: {a.intersect(b)}")
+
+
+if __name__ == "__main__":
+    main()

@@ -113,23 +113,29 @@ class Library:
         return first + self.count_available(items[1:])
 
 
-library = Library()
-library.add_item(Book("B1", "Pride and Prejudice", 1813, "Jane Austen"))
-library.add_item(Book("B2", "The Name of the Rose", 1980, "Umberto Eco"))
-library.add_item(DVD("D1", "Blade Runner", 1982, 117))
-library.add_item(DVD("D2", "The Matrix", 1999, 136))
-library.add_item(Item("M1", "Map of Europe", 1995))
+def main() -> None:
+    """Show loans, returns, and reports on a small library."""
+    library = Library()
+    library.add_item(Book("B1", "Pride and Prejudice", 1813, "Jane Austen"))
+    library.add_item(Book("B2", "The Name of the Rose", 1980, "Umberto Eco"))
+    library.add_item(DVD("D1", "Blade Runner", 1982, 117))
+    library.add_item(DVD("D2", "The Matrix", 1999, 136))
+    library.add_item(Item("M1", "Map of Europe", 1995))
 
-library.borrow("B2")
-library.borrow("D1")
-library.borrow("M1")
-library.borrow("B2")  # Rejected: already on loan.
-library.borrow("X9")  # Rejected: it does not exist.
-library.give_back("D1")
+    library.borrow("B2")
+    library.borrow("D1")
+    library.borrow("M1")
+    library.borrow("B2")  # Rejected: already on loan.
+    library.borrow("X9")  # Rejected: it does not exist.
+    library.give_back("D1")
 
-print("Catalog:")
-for item in library.items.values():
-    print(item)
+    print("Catalog:")
+    for item in library.items.values():
+        print(item)
 
-print(f"Titles by decade: {library.items_by_decade()}")
-print(f"Available items: {library.count_available()}")
+    print(f"Titles by decade: {library.items_by_decade()}")
+    print(f"Available items: {library.count_available()}")
+
+
+if __name__ == "__main__":
+    main()

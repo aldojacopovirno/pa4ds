@@ -37,11 +37,17 @@ def count_recursively(text: str, index: int = 0, counts=None) -> dict[str, int]:
     return count_recursively(text, index + 1, counts)
 
 
-text = input("Enter a string of lowercase letters: ")
+def main() -> None:
+    """Ask for a string and compare the two solutions."""
+    text = input("Enter a string of lowercase letters: ")
 
-iterative_counts = count_iteratively(text)
-recursive_counts = count_recursively(text)
+    iterative_counts = count_iteratively(text)
+    recursive_counts = count_recursively(text)
 
-print(f"Iterative: {iterative_counts}")
-print(f"Recursive: {recursive_counts}")
-print(f"Same result: {iterative_counts == recursive_counts}")
+    print(f"Iterative: {iterative_counts}")
+    print(f"Recursive: {recursive_counts}")
+    print(f"Same result: {iterative_counts == recursive_counts}")
+
+
+if __name__ == "__main__":
+    main()
