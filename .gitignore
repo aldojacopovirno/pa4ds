@@ -10,3 +10,4 @@ text_files/*.tmp
 text_files/letter_fractions.csv
 binary_files/*.tmp
 mixed_practice/encrypted.txt
+mixed_practice/contacts.txt
