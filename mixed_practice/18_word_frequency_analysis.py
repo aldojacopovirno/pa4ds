@@ -103,7 +103,7 @@ def main() -> None:
     """Read the file, then run the operations chosen from the menu."""
     # The first item of sys.argv is the name of the script itself.
     if len(sys.argv) != 2:
-        print("Usage: python3 mixed_practice/19_word_frequency_analysis.py <file_path>")
+        print(f"Usage: python3 {sys.argv[0]} <file_path>")
         return
 
     try:
