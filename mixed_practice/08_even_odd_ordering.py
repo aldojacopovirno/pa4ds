@@ -9,23 +9,6 @@
 SENTINEL = -1
 
 
-# key is a function that returns the value to compare for each item. By default,
-# it returns the item itself.
-def insertion_sort(items: list, key=lambda item: item) -> None:
-    """Sort the list in place by the key of its items."""
-    # The items before position i are already sorted.
-    for i in range(1, len(items)):
-        current = items[i]
-        j = i - 1
-
-        # Shift the larger items one place to the right, to make room for current.
-        while j >= 0 and key(items[j]) > key(current):
-            items[j + 1] = items[j]
-            j -= 1
-
-        items[j + 1] = current
-
-
 def read_numbers() -> list[int]:
     """Ask for integers until the sentinel, and return them."""
     numbers: list[int] = []
@@ -55,10 +38,9 @@ def order_alt(numbers: list[int]) -> list[int]:
         else:
             odd.append(number)
 
-    insertion_sort(even)
-
-    # Changing the sign reverses the order: the largest number has the lowest key.
-    insertion_sort(odd, key=lambda number: -number)
+    # sort() orders each list in place; reverse=True gives descending order.
+    even.sort()
+    odd.sort(reverse=True)
 
     return even + odd
 

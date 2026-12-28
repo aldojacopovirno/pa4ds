@@ -16,24 +16,6 @@ from string import punctuation
 STOP_WORDS = ['the', 'a', 'an', 'and']
 
 
-# key is a function that returns the value to compare for each item, as in the
-# Python sorting functions.
-def insertion_sort(items: list, key) -> None:
-    """Sort the list in place by the key of its items."""
-    # The items before position i are already sorted.
-    for i in range(1, len(items)):
-        current = items[i]
-        j = i - 1
-
-        # Shift the larger items one place to the right, to make room for current.
-        # Items with the same key are not shifted, so they keep their order.
-        while j >= 0 and key(items[j]) > key(current):
-            items[j + 1] = items[j]
-            j -= 1
-
-        items[j + 1] = current
-
-
 def count_words(filename: str) -> dict[str, int]:
     """Return a dictionary from each word of the file to its frequency."""
     frequency: dict[str, int] = {}
@@ -75,14 +57,11 @@ def frequency_of_word(word: str, frequency: dict[str, int]) -> None:
 
 def sort_frequency(frequency: dict[str, int], order: str = 'ascending') -> dict[str, int]:
     """Return a new dictionary with the words sorted by frequency."""
-    pairs = list(frequency.items())
-
     # Each pair is (word, count), so pair[1] is the count.
     if order == 'ascending':
-        insertion_sort(pairs, key=lambda pair: pair[1])
+        pairs = sorted(frequency.items(), key=lambda pair: pair[1])
     elif order == 'descending':
-        # With the opposite sign, the largest count becomes the smallest key.
-        insertion_sort(pairs, key=lambda pair: -pair[1])
+        pairs = sorted(frequency.items(), key=lambda pair: pair[1], reverse=True)
     else:
         raise ValueError("order must be 'ascending' or 'descending'.")
 

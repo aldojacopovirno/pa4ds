@@ -1,7 +1,7 @@
 # (Elements of) Programming and Algorithms for Data Science
 
 [![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Exercises](https://img.shields.io/badge/Exercises-163%20Total-f39c12?logo=codeforces&logoColor=white)](https://github.com/aldojacopovirno/pa4ds)
+[![Exercises](https://img.shields.io/badge/Exercises-167%20Total-f39c12?logo=codeforces&logoColor=white)](https://github.com/aldojacopovirno/pa4ds)
 [![Focus: Algorithms](https://img.shields.io/badge/Focus-Algorithms-6f42c1)](https://github.com/topics/algorithms)
 [![Focus: Data Science](https://img.shields.io/badge/Focus-Data%20Science-4c8c4a)](https://github.com/topics/data-science)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg)](https://github.com/aldojacopovirno/pa4ds/pulls)
@@ -61,7 +61,7 @@ Exercises within each topic folder progress from trivial one-liners to "more com
 | [`iterators_generators/`](iterators_generators/) | **4** | Iterator classes, `StopIteration`, `zip`, generator expressions, and `yield` |
 | [`lists/`](lists/) | **10** | Sequence operations, slicing, and search algorithms |
 | [`loops/`](loops/) | **11** | Iterative algorithms, accumulators, and repetition patterns |
-| [`mixed_practice/`](mixed_practice/) | **26** | Longer problems that combine several topics: input validation, menus, recursion, sorting, files, sets, matrices, and classes |
+| [`mixed_practice/`](mixed_practice/) | **30** | Longer problems that combine several topics: input validation, menus, recursion, sorting, files, sets, matrices, and classes |
 | [`object_orientation/`](object_orientation/) | **10** | Classes, attributes, methods, composition, validated properties, and rectangle overlap |
 | [`operator_overloading/`](operator_overloading/) | **9** | Special methods for comparisons, arithmetic, and container behavior in custom classes |
 | [`randomness/`](randomness/) | **3** | Pseudo-random values, dice simulations, and shuffling |
@@ -115,10 +115,10 @@ Run any exercise script directly using Python from the repository root:
 python3 arithmetic/01_seconds_in_a_week.py
 ```
 
-`mixed_practice/22_word_frequency_analysis.py` also needs the path of a text file as a command-line argument:
+`mixed_practice/26_word_frequency_analysis.py` also needs the path of a text file as a command-line argument:
 
 ```bash
-python3 mixed_practice/22_word_frequency_analysis.py text_files/rose_speech.txt
+python3 mixed_practice/26_word_frequency_analysis.py text_files/rose_speech.txt
 ```
 
 > [!TIP]
